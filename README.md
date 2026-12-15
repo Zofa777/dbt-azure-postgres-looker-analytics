@@ -6,6 +6,58 @@ This project is an end-to-end analytics engineering project built using dbt, Azu
 
 The goal is to build an anlytics workflow that transforms raw data into reliable analytical models and makes the resulting data available for reporting and visualization.
 
+## Project Architecture
+
+The project implements an end-to-end analytics pipeline using Azure PostgreSQL, dbt Core, Docker, GitHub Actions, and Looker.
+
+```mermaid
+flowchart TD
+    A["Superstore CSV Files<br/>Orders, Returns, People"]
+    A -->|Data Ingestion - DBeaver| B
+
+    subgraph DW["Azure PostgreSQL"]
+        B["Raw Layer - stg"]
+
+        subgraph DBT["dbt Core - SQL and Jinja"]
+            C["Bronze Layer<br/>Staging and Standardization"]
+            D["Silver Layer<br/>Cleaning, Deduplication and Enrichment"]
+            E["Gold Layer<br/>Star Schema and SCD Type 2"]
+
+            C --> D --> E
+        end
+
+        B --> C
+    end
+
+    E --> F["Looker Dashboard<br/>Business Intelligence"]
+
+    subgraph CI["Engineering and Automation"]
+        G["Git and GitHub"] --> H["GitHub Actions"]
+        H --> I["Docker"]
+        I --> J["dbt Slim CI"]
+    end
+
+    J -.->|Build and Test Changed Models| DBT
+    K["dbt Tests and Data Quality"] -.-> DBT
+
+    classDef source fill:#475569,color:#fff,stroke:#334155
+    classDef raw fill:#2563eb,color:#fff,stroke:#1d4ed8
+    classDef bronze fill:#b87333,color:#fff,stroke:#925b28
+    classDef silver fill:#c0c0c0,color:#111,stroke:#94a3b8
+    classDef gold fill:#eab308,color:#111,stroke:#ca8a04
+    classDef bi fill:#4285f4,color:#fff,stroke:#2563eb
+    classDef ci fill:#15803d,color:#fff,stroke:#166534
+
+    class A source
+    class B raw
+    class C bronze
+    class D silver
+    class E gold
+    class F bi
+    class G,H,I,J,K ci
+```
+
+
 ## Tech Stack
 
 - **Data Warehouse:** Azure PostgreSQL
