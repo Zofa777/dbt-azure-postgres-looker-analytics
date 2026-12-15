@@ -1085,3 +1085,22 @@ Built the **Superstore Sales Dashboard** using Looker, connected to the Gold lay
 **Visualizations:** Sales by Region, Product Category, Top 10 Sub-Categories, Top 10 States, and Monthly Sales Trend.
 
 ![Superstore Sales Dashboard](images/Superstore_looker_dashboard.png)
+
+## Week 8 — dbt in Docker and Slim CI
+
+### Objectives
+- Containerize the dbt project using Docker.
+- Implement state-based CI using GitHub Actions.
+- Build and test only modified models and their downstream dependencies.
+
+### Completed Tasks
+- Created a custom Dockerfile using Python 3.12-slim.
+- Installed dbt-core 1.12.5 and dbt-postgres 1.11.0 inside the Docker image.
+- Built and tested the Docker image locally.
+- Successfully connected containerized dbt to Azure PostgreSQL.
+- Executed dbt debug, dbt deps, and dbt build inside Docker.
+- Created a GitHub Actions Slim CI workflow triggered by pull requests to main.
+- Configured production manifest retrieval from the main branch.
+- Configured state-based model selection using state:modified+ and --defer.
+- Configured a dedicated dbt_ci schema to isolate CI from production.
+- Configured secure database connectivity using GitHub Actions Secrets.

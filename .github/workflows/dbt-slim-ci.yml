@@ -1,0 +1,65 @@
+
+name: dbt Slim CI
+
+on:
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  slim-ci:
+    name: Build modified dbt models
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout PR
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Retrieve production manifest from main
+        run: |
+          mkdir -p /tmp/dbt-prod-state
+          git fetch origin main
+          git show origin/main:superstore_dbt/prod_artifacts/manifest.json \
+            > /tmp/dbt-prod-state/manifest.json
+
+      - name: Build Docker image
+        run: |
+          docker build \
+            -t superstore-dbt:1.12.5 \
+            ./superstore_dbt
+
+      - name: Install dbt dependencies
+        run: |
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE:/repo" \
+            -w /repo/superstore_dbt \
+            superstore-dbt:1.12.5 \
+            deps
+
+      - name: Build and test modified models
+        env:
+          DB_HOST: ${{ secrets.DB_HOST }}
+          DB_PORT: ${{ secrets.DB_PORT }}
+          DB_NAME: ${{ secrets.DB_NAME }}
+          DB_USER: ${{ secrets.DB_USER }}
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+        run: |
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE:/repo" \
+            -v "/tmp/dbt-prod-state:/prod-state:ro" \
+            -w /repo/superstore_dbt \
+            -e DB_HOST \
+            -e DB_PORT \
+            -e DB_NAME \
+            -e DB_USER \
+            -e DB_PASSWORD \
+            superstore-dbt:1.12.5 \
+            build \
+            --select "state:modified+" \
+            --defer \
+            --state /prod-state \
+            --profiles-dir /repo/.github/dbt \
+            --target ci \
+            --threads 1
