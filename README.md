@@ -8,12 +8,18 @@ The goal is to build an anlytics workflow that transforms raw data into reliable
 
 ## Tech Stack
 
-- Azure PostgreSQL
-- dbt
-- Looker
-- SQL
-- VSCode
-- Git & GitHub
+- **Data Warehouse:** Azure PostgreSQL
+- **Data Transformation:** dbt Core, SQL, Jinja
+- **Business Intelligence:** Looker
+- **Containerization:** Docker
+- **CI/CD:** GitHub Actions, Slim CI
+- **Data Quality:** dbt Tests, dbt-expectations, dbt-utils
+- **Code Quality:** SQLFluff, pre-commit
+- **Programming & Configuration:** Python, YAML
+- **Database Management:** DBeaver
+- **Automation:** Makefile
+- **Version Control:** Git & GitHub
+- **Development Environment:** VS Code, WSL Ubuntu
 
 ## Project Goals
 
@@ -25,11 +31,16 @@ The goal is to build an anlytics workflow that transforms raw data into reliable
 - Practice Git and GitHub workflows
 - Build an end-to-end analytics engineering portfolio project
 
-## Project steps
+## Project Steps
 
-1. [Week 1](#week-1): Create new GitHub repo and clone into IDE using VSCode.
-2. [Week 2](#week-2)
-2. [Week 3](#week-3)
+1. [Week 1](#week-1-create-a-new-repo-and-clone-it-using-vscode) — GitHub repository and development environment setup.
+2. [Week 2](#week-2-load-data-into-postgresql-using-dbeaver) — Data ingestion into Azure PostgreSQL using DBeaver.
+3. [Week 3](#week-3--dbt-core-setup-and-staging-models) — dbt initialization, sources, and staging models.
+4. [Week 4](#week-4--medallion-architecture--dbt-materializations) — Medallion architecture, incremental strategies, SQLFluff, and pre-commit.
+5. [Week 5](#week-5--advanced-dbt-testing-documentation-environments-and-cicd) — Data quality, unit testing, documentation, and environment isolation.
+6. [Week 6](#week-6--dimensional-modeling-star-schema--data-quality) — Dimensional modeling, star schema, fact tables, and data validation.
+7. [Week 7](#week-7--dbt-defer-makefile-scd-type-2--looker) — Production artifacts, deferral, SCD Type 2, and Looker reporting.
+8. [Week 8](#week-8--dbt-in-docker-and-slim-ci) — Docker containerization and automated Slim CI with GitHub Actions.
 
 ## Project Workflow
 
